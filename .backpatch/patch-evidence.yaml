@@ -1,38 +1,52 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.8.11.1-backpatch-00005
+release: 2.8.11.1-backpatch-00006
 baseline: v2.8.11+backpatch.baseline
 fixes:
   - cve: CVE-2026-41731
-    upstream: https://nvd.nist.gov/vuln/detail/CVE-2026-41731
+    upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/bd3cca108d88efd8e669f91b6628198359072472
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41731
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-kafka/commit/23c1787
+    basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
     note: Carried from 2.8.11.1-backpatch-00001; ported onto 2.8.11; fixed at 2.8.11.1-backpatch-00001 (backpatch-spring-kafka@23c1787).
   - cve: CVE-2023-34040
-    upstream: https://nvd.nist.gov/vuln/detail/CVE-2023-34040
+    upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/25ac793a78725e2ca4a3a2888a1506a4bfcf0c9d
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2023-34040
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-kafka/compare/53aef17~1...0e2a60a
+    basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
     note: Carried from 2.8.11.1-backpatch-00002; ported onto 2.8.11; fixed at 2.8.11.1-backpatch-00002 (backpatch-spring-kafka@53aef17..0e2a60a).
   - cve: CVE-2026-41726
-    upstream: https://nvd.nist.gov/vuln/detail/CVE-2026-41726
+    upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/52754050db74d67b97711528c163bbe57978501d
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41726
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-kafka/commit/44a50e4
+    basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
     note: Carried from 2.8.11.1-backpatch-00003; ported onto 2.8.11; fixed at 2.8.11.1-backpatch-00003 (backpatch-spring-kafka@44a50e4).
   - cve: CVE-2026-41727
-    upstream: https://nvd.nist.gov/vuln/detail/CVE-2026-41727
+    upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/fb8f16c4d9380b40667e9fb93e54adbed693b465
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41727
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-kafka/commit/aed19fc
+    basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
     note: Carried from 2.8.11.1-backpatch-00004; ported onto 2.8.11; fixed at 2.8.11.1-backpatch-00004 (backpatch-spring-kafka@aed19fc).
   - cve: CVE-2026-59278
-    upstream: https://nvd.nist.gov/vuln/detail/CVE-2026-59278
+    upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/91b997e19ee60d3fc83b2b9f605f0e27ff262350
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59278
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-kafka/commit/9c243dc
+    basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
-    note: New in this release; ported onto 2.8.11; fixed at 2.8.11.1-backpatch-00005 (backpatch-spring-kafka@9c243dc).
+    note: Carried from 2.8.11.1-backpatch-00005; ported onto 2.8.11; fixed at 2.8.11.1-backpatch-00005 (backpatch-spring-kafka@9c243dc).
 tests:
-  commit: 9c243dc85116f32682e4cde06f854f5e3c802c27
-  command: ./gradlew --no-daemon --offline -I <alliance>/ecosystem/gradle/init-backpatch.gradle -Dbackpatch.version=2.8.11.1-backpatch-00005 -Dbackpatch.repository.url=<repository> -Dbackpatch.compile.jdk=11 :spring-kafka:test --rerun-tasks --tests org.springframework.kafka.support.DefaultKafkaHeaderMapperTests
-  runtime: OpenJDK 11.0.20 (Zulu), Gradle wrapper of the repository
-  report: spring-kafka-2.8.11.1-backpatch-00005-tests.zip
-  report_sha256: 9b594b1b2793342cd89d56daa732093f67baa2038e5f8d7fbc2d0c301188b606
+  commit: e9e6fbf5b17902af6dfddb487fc9d67223c41174
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: the regression tests the fix commit touched, 26 test(s) run, 0 failed, at the tested commit
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-11-03-spring-kafka-2.8: a tooling update of moderne-backpatch-alliance/backpatch-spring-kafka at v2.8.11.1-backpatch-00005, whose .backpatch/patch-evidence.yaml says what ran"
