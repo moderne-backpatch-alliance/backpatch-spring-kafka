@@ -1,0 +1,21 @@
+schema: osera-patch-evidence/0.1.0
+producer: moderne
+release: 3.3.16.1-backpatch-00001
+baseline: v3.3.16+backpatch.baseline
+fixes:
+  - cve: CVE-2026-59278
+    upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/91b997e19ee60d3fc83b2b9f605f0e27ff262350
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-59278
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-kafka/commit/fd1cba9
+    basis: adapted
+    artifacts:
+      - org.springframework.kafka:spring-kafka
+    note: New in this release; ported onto 3.3.16; fixed at 3.3.16.1-backpatch-00001 (backpatch-spring-kafka@fd1cba9).
+tests:
+  commit: fd1cba97554c3a56110eac7a1ce7bde8d654ac3f
+  command: ./gradlew --no-daemon :spring-kafka:test --continue (the tag's Gradle wrapper, Central through Moderne's cache; the report decides)
+  runtime: OpenJDK 17.0.16 (Zulu), Gradle wrapper of the repository
+  report: spring-kafka-3.3.16.1-backpatch-00001-tests.zip
+  report_sha256: 1de0ceb59590f7586cda2a76b742ff30b53341eef3649a44e5adf6ec96f723f5
+  result: pass
+  note: 984 tests at the patch commit, 5 of them skipped by the suite, 0 failed, 0 errors.
