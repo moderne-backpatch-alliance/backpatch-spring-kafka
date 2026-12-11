@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.7.14.1-backpatch-00002
+release: 2.7.14.1-backpatch-00003
 baseline: v2.7.14+backpatch.baseline
 fixes:
   - cve: CVE-2026-41726
@@ -18,12 +18,20 @@ fixes:
     basis: backport
     artifacts:
       - org.springframework.kafka:spring-kafka
-    note: New in this release; ported onto 2.7.14; fixed at 2.7.14.1-backpatch-00002 (backpatch-spring-kafka@956656c).
+    note: Carried from 2.7.14.1-backpatch-00002; ported onto 2.7.14; fixed at 2.7.14.1-backpatch-00002 (backpatch-spring-kafka@956656c).
+  - cve: CVE-2026-41731
+    upstream_fix_url: https://github.com/spring-projects/spring-kafka/commit/bd3cca108d88efd8e669f91b6628198359072472
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-41731
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-spring-kafka/commit/960d3fe
+    basis: adapted
+    artifacts:
+      - org.springframework.kafka:spring-kafka
+    note: New in this release; ported onto 2.7.14; fixed at 2.7.14.1-backpatch-00003 (backpatch-spring-kafka@960d3fe).
 tests:
-  commit: 956656c567411ff3d2344eac2b43ac4679fd289e
+  commit: 960d3fe5bdd885fb48649fb2be73bad8532e659d
   command: ./gradlew --no-daemon :spring-kafka:test --continue (the tag's Gradle 6.7.1 wrapper, Central through Moderne's cache; the report decides)
   runtime: OpenJDK 11.0.20 (Zulu), Gradle wrapper of the repository
-  report: spring-kafka-2.7.14.1-backpatch-00002-tests.zip
-  report_sha256: b56755e3a56fc2618f690a3d165b1f0b5385b9e12a91ad868236fe11f198006f
+  report: spring-kafka-2.7.14.1-backpatch-00003-tests.zip
+  report_sha256: 93d588e21e65141f414015d3d77829f1046c24032e185a84858300afb83da44a
   result: pass
-  note: "611 tests at the patch commit, 2 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.kafka.streams.KafkaStreamsTests#testKStreams() (rocksdbjni 5.18.4 (kafka-streams 2.7.2) ships only an x86_64 macOS native; the arm64 JDK cannot load it, the RocksDB window store's stream thread dies and the test times out; red at the 2.7.14 baseline and in the 00001 counter for that cause (evidence-00001-baseline/README.txt, evidence-00001-counter/README.txt))."
+  note: "614 tests at the patch commit, 2 of them skipped by the suite, 1 failed or errored, each an accepted named exception. Ran, failed and accepted as named exceptions: org.springframework.kafka.streams.KafkaStreamsTests#testKStreams() (rocksdbjni 5.18.4 (kafka-streams 2.7.2) ships only an x86_64 macOS native; the arm64 JDK cannot load it, the RocksDB window store's stream thread dies and the test times out; red at the 2.7.14 baseline and in the 00001 counter for that cause (evidence-00001-baseline/README.txt, evidence-00001-counter/README.txt))."
